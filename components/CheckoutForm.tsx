@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useActionState, useState } from "react";
 import { crearPedido, type CheckoutState } from "@/app/(sitio)/checkout/actions";
 import ProductComposition from "@/components/ProductComposition";

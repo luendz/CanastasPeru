@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireAdmin } from "@/lib/admin/auth";
 import { fecha, fechaCorta, soles } from "@/lib/admin/format";
 import { CANALES, ESTADOS_ORDEN, labelCanal, type Orden } from "@/lib/admin/types";

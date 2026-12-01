@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRef } from "react";
 import ProductComposition from "@/components/ProductComposition";
 import { formatPrice, type Product } from "@/lib/mock-data";

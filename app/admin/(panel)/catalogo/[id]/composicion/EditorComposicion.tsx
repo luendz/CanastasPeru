@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import ProductComposition, { AJUSTE_NEUTRO, anchoProducto, hitsVisiblePixel, marco } from "@/components/ProductComposition";
 import type { AjusteEnvase, BasketType, Product, ProductVisualItem } from "@/lib/mock-data";

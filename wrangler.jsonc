@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	// Nombre del Worker: define la URL de prueba (mka-canastas.<tu-cuenta>.workers.dev).
 	"name": "mka-canastas",
-	"main": ".open-next/worker.js",
+	"main": "worker.ts",
 	"compatibility_date": "2026-09-24",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	// Las variables (p. ej. MP_MODO_PRUEBA) se manejan en el panel de Cloudflare:

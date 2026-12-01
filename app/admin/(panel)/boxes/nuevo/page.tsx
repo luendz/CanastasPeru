@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireSeccion } from "@/lib/admin/auth";
 import { puede } from "@/lib/admin/permisos";
 import BoxForm from "../BoxForm";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Contenido } from "@/lib/contenido";
 
 /** Logo completo de la marca (canasta, nombre y lema). Se cambia en Panel → Contenido → Marca. */

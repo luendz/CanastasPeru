@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import Link from "next/link";
+import Link from "@/components/Link";
 import CheckoutSteps from "@/components/CheckoutSteps";
 import PagoQR from "@/components/PagoQR";
 import VaciarCarrito from "@/components/VaciarCarrito";

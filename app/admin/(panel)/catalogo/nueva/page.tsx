@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireAdmin } from "@/lib/admin/auth";
 import type { TipoCanasta } from "@/lib/admin/types";
 import CanastaForm from "../CanastaForm";

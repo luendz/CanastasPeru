@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 /** Productos e imágenes son una sola opción del panel, con dos pestañas. */
 export default function PestanasProductos({ actual }: { actual: "productos" | "imagenes" }) {

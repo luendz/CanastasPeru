@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ViewTransition } from "react";
 import { Product, formatPrice, separarInsignias } from "@/lib/mock-data";
 import ProductComposition from "@/components/ProductComposition";

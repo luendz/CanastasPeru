@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireAdmin } from "@/lib/admin/auth";
 import { combinarContenido, type SeccionContenido } from "@/lib/contenido";
 import EditorSeccion, { type Campo } from "./EditorSeccion";

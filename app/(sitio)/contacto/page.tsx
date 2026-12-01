@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icono from "@/components/Icono";
 import SplitWords from "@/components/motion/SplitWords";
 import { getContenido } from "@/lib/contenido";

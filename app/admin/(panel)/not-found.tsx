@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 /** 404 dentro del panel: un registro que ya no existe o una dirección mal escrita. */
 export default function NoEncontradaPanel() {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireAdmin } from "@/lib/admin/auth";
 import { SECCIONES, puede } from "@/lib/admin/permisos";
 import { cerrarSesion } from "../login/actions";

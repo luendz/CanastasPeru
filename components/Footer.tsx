@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Icono from "@/components/Icono";
 import Suscripcion from "@/components/Suscripcion";
 import type { Contenido } from "@/lib/contenido";
