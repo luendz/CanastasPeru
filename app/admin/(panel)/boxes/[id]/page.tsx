@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { requireSeccion } from "@/lib/admin/auth";
 import { puede } from "@/lib/admin/permisos";

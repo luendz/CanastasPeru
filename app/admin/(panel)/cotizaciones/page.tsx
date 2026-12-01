@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireAdmin } from "@/lib/admin/auth";
 import { fechaCorta, numero } from "@/lib/admin/format";
 import BotonEliminar from "../BotonEliminar";

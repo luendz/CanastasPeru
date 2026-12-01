@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireSeccion } from "@/lib/admin/auth";
 import { fecha, fechaCorta, inicioMesLima, numero, soles } from "@/lib/admin/format";
 import { ESTADOS_ORDEN, labelEstado, TIPOS_COSTO, type Compra, type InventarioFila, type Orden, type OrdenItem } from "@/lib/admin/types";

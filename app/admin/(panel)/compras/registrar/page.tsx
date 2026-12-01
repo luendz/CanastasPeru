@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireAdmin } from "@/lib/admin/auth";
 import { hoyLima } from "@/lib/admin/format";
 import { datosFormulario } from "../datos";

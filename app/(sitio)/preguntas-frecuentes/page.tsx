@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import PaginaTexto from "@/components/PaginaTexto";
 import { getContenido } from "@/lib/contenido";
 

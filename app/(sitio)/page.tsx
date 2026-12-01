@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import CarruselMarcas from "@/components/CarruselMarcas";
 import Enfasis from "@/components/Enfasis";
 import HeroArt from "@/components/HeroArt";

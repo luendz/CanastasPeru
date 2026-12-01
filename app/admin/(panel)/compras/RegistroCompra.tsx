@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useActionState, useMemo, useState } from "react";
 import { numero, soles } from "@/lib/admin/format";
 import { PRESENTACIONES, TIPOS_COSTO, TIPOS_DOCUMENTO } from "@/lib/admin/types";

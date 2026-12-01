@@ -141,3 +141,11 @@ El plan Free de Supabase incluye 5 GB/mes de *cached egress* (Storage). En novie
 - `scripts/recomprimir-medios.mjs` recomprime las imágenes ya subidas desde el backup local (`backup-media/`, fuera de git) y genera el SQL que cambia las direcciones en la base.
 - Si Supabase no responde, la franja superior de la web avisa y deriva a WhatsApp; el login del panel indica si es una restricción por cuota.
 - Consumo: supabase.com/dashboard → organización → Usage.
+
+## Límites de CPU del Worker (error 1102)
+
+El plan gratuito de Workers permite ≈10 ms de CPU por petición. Al navegar rápido aparecía «Error 1102 · Worker exceeded resource limits» porque cada visita a la portada hacía unas 55 peticiones al Worker: 34 imágenes `/media` que pasaban por Next.js y 20 *prefetch* de páginas enlazadas.
+
+- `worker.ts` (es el `main` de `wrangler.jsonc`) envuelve al Worker de OpenNext y responde `/media/…` desde la caché sin cargar Next.js. Si no está en caché, sigue a `app/media/[...ruta]/route.ts`.
+- `components/Link.tsx` es `<Link>` con `prefetch={false}`: importar siempre `Link` desde `@/components/Link`, no desde `next/link`.
+- Si con tráfico alto vuelve a aparecer el 1102, la solución definitiva es el plan Workers Paid (≈US$5/mes), con un límite de CPU mucho mayor.

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { requireAdmin } from "@/lib/admin/auth";
 import type { AjusteEnvase, BasketType, ProductVisualItem } from "@/lib/mock-data";
 import EditorComposicion, { type InsumoVisual } from "./composicion/EditorComposicion";

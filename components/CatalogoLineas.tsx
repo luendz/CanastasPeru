@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import Enfasis from "@/components/Enfasis";
 import Icono from "@/components/Icono";
 import ProductCard from "@/components/ProductCard";
