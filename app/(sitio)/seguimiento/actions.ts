@@ -9,7 +9,7 @@ export type PedidoSeguimiento = {
   numero: string;
   nombre: string;
   estado: "nueva" | "pendiente" | "preparacion" | "entregada" | "anulada";
-  estado_pago: "pendiente" | "pagado";
+  estado_pago: "pendiente" | "parcial" | "pagado";
   creado: string;
   actualizado: string;
   fecha_entrega: string | null;

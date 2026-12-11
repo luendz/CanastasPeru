@@ -1,7 +1,7 @@
 import Link from "@/components/Link";
 import { requireSeccion } from "@/lib/admin/auth";
 import { fecha, fechaCorta, inicioMesLima, numero, soles } from "@/lib/admin/format";
-import { ESTADOS_ORDEN, labelEstado, TIPOS_COSTO, type Compra, type InventarioFila, type Orden, type OrdenItem } from "@/lib/admin/types";
+import { ESTADOS_ORDEN, labelEstado, labelPago, TIPOS_COSTO, type Compra, type InventarioFila, type Orden, type OrdenItem } from "@/lib/admin/types";
 
 export const metadata = { title: "Inicio" };
 
@@ -119,7 +119,7 @@ export default async function DashboardPage() {
                   <td className="admCeldaLarga">{o.cliente_nombre}</td>
                   <td>{fechaCorta(o.fecha_entrega)}</td>
                   <td>{o.distrito ?? "—"}</td>
-                  <td><span className="admBadge" data-pago={o.estado_pago}>{o.estado_pago === "pagado" ? "Pagado" : "Pago pendiente"}</span></td>
+                  <td><span className="admBadge" data-pago={o.estado_pago}>{o.estado_pago === "pendiente" ? "Pago pendiente" : labelPago(o.estado_pago)}</span></td>
                   <td><span className="admBadge" data-estado={o.estado}>{labelEstado(o.estado)}</span></td>
                 </tr>
               ))}

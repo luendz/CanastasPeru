@@ -1,7 +1,7 @@
 import Link from "@/components/Link";
 import { requireAdmin } from "@/lib/admin/auth";
 import { fecha, fechaCorta, soles } from "@/lib/admin/format";
-import { CANALES, ESTADOS_ORDEN, labelCanal, type Orden } from "@/lib/admin/types";
+import { CANALES, ESTADOS_ORDEN, labelCanal, labelPago, type Orden } from "@/lib/admin/types";
 import BotonEliminar from "../BotonEliminar";
 import { eliminarOrden, restaurarOrden } from "./actions";
 import BotonPdfOrden from "./BotonPdfOrden";
@@ -71,7 +71,7 @@ export default async function OrdenesPage({ searchParams }: { searchParams: Prom
                   <td>{labelCanal(o.canal)}{o.origen === "cotizacion" && <small className="admMuted admBlock">Cotización</small>}</td>
                   <td>{fecha(o.fecha_entrega)}<small className="admMuted admBlock">{o.distrito ?? ""}</small></td>
                   <td className="num">{soles(o.total)}</td>
-                  <td><span className="admBadge" data-pago={o.estado_pago}>{o.estado_pago === "pagado" ? "Pagado" : "Pendiente"}</span>{o.comprobante_pago && o.estado_pago !== "pagado" && <small className="admMuted admBlock">Comprobante por revisar</small>}</td>
+                  <td><span className="admBadge" data-pago={o.estado_pago}>{labelPago(o.estado_pago)}</span>{o.comprobante_pago && o.estado_pago !== "pagado" && <small className="admMuted admBlock">Comprobante por revisar</small>}</td>
                   <td><EstadoRapido id={o.id} numero={o.numero} estado={o.estado} /></td>
                   <td>
                     <div className="admFilaAcciones">

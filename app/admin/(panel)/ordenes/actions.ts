@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { requireAdmin } from "@/lib/admin/auth";
-import { CANALES, ESTADOS_ORDEN, type Orden, type OrdenItem } from "@/lib/admin/types";
+import { CANALES, ESTADOS_ORDEN, ESTADOS_PAGO, type Orden, type OrdenItem } from "@/lib/admin/types";
 import { getContenido } from "@/lib/contenido";
 import type { DatosPdfOrden } from "@/lib/admin/pdf";
 import { productosPersonalizados, productosPorCanasta } from "@/lib/admin/recetas";
@@ -36,7 +36,7 @@ export async function actualizarOrden(formData: FormData) {
   const canal = String(formData.get("canal") ?? "web");
 
   if (!ESTADOS_ORDEN.some((e) => e.id === estado)) throw new Error("Estado inválido");
-  if (estadoPago !== "pendiente" && estadoPago !== "pagado") throw new Error("Estado de pago inválido");
+  if (!ESTADOS_PAGO.some((e) => e.id === estadoPago)) throw new Error("Estado de pago inválido");
   if (!CANALES.some((c) => c.id === canal)) throw new Error("Canal inválido");
 
   const antes = await estadoDe(supabase, id);
