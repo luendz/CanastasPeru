@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { CANALES, ESTADOS_ORDEN, type Orden } from "@/lib/admin/types";
+import { CANALES, ESTADOS_ORDEN, ESTADOS_PAGO, type Orden } from "@/lib/admin/types";
 import { actualizarOrden } from "../actions";
 
 /** Campos controlados: después de guardar se quedan con lo elegido. */
@@ -35,8 +35,7 @@ export default function GestionarOrden({ orden: o }: { orden: Pick<Orden, "id" |
       </label>
       <label>Pago
         <select className="admInput" name="estado_pago" value={v.estado_pago} onChange={(e) => cambiar("estado_pago", e.target.value)}>
-          <option value="pendiente">Pendiente</option>
-          <option value="pagado">Pagado</option>
+          {ESTADOS_PAGO.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
         </select>
       </label>
       <label>Origen

@@ -102,7 +102,7 @@ export default async function OrdenPage({ params }: { params: Promise<{ id: stri
               <h2>Comprobante de pago</h2>
               <p className="admMuted">
                 Enviado por el cliente el {fechaHora(o.comprobante_pago_at)}.{" "}
-                {o.estado_pago === "pagado" ? "La orden ya está marcada como pagada." : "Verifica que el pago llegó y marca la orden como pagada en Gestionar."}
+                {o.estado_pago === "pagado" ? "La orden ya está marcada como pagada." : o.estado_pago === "parcial" ? "La orden está marcada con el 50% pagado. Si este comprobante es del saldo, marca la orden como pagada en Gestionar." : "Verifica que el pago llegó y marca la orden como pagada en Gestionar."}
               </p>
               {captura ? (
                 <a href={captura} target="_blank" rel="noopener noreferrer" className="admComprobante">

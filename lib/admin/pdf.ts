@@ -9,7 +9,7 @@ import type { jsPDF } from "jspdf";
 import { NOTA_PROVINCIA, NOTA_PROVINCIA_ORDEN, deliveryCotizacion, esProvincia } from "@/lib/admin/delivery";
 import { fechaCorta, soles as solesTexto } from "@/lib/admin/format";
 import type { ProductoCanasta } from "@/lib/admin/recetas";
-import { type Cotizacion, type Orden, type OrdenItem } from "@/lib/admin/types";
+import { labelPago, type Cotizacion, type Orden, type OrdenItem } from "@/lib/admin/types";
 
 /** Monto con espacio no separable: "S/" nunca queda en otra línea que la cifra. */
 const soles = (n: number | string | null | undefined) => solesTexto(n).replace(/ /g, "\u00A0");
@@ -127,7 +127,7 @@ type Documento = {
   firmas: [string, string];
   archivo: string;
   /** Franja de estado para producción (solo en la orden de pedido). */
-  estado?: { pagado: boolean; entrega: string; metodoPago: string };
+  estado?: { pago: string; entrega: string; metodoPago: string };
 };
 
 const nombreArchivo = (prefijo: string, numero: string, cliente: string) => {
@@ -168,11 +168,11 @@ async function documentoComercial(d: Documento) {
   // Franja de estado: el pago salta a la vista para el área de producción.
   if (d.estado) {
     const alto = 13;
-    const colorPago: Color = d.estado.pagado ? [29, 107, 69] : [161, 44, 44];
+    const colorPago: Color = d.estado.pago === "pagado" ? [29, 107, 69] : d.estado.pago === "parcial" ? [176, 112, 0] : [161, 44, 44];
     const anchoPago = 70;
     doc.setFillColor(...colorPago).rect(W - M - anchoPago, y, anchoPago, alto, "F");
     doc.setFont("helvetica", "bold").setFontSize(13).setTextColor(255, 255, 255);
-    doc.text(d.estado.pagado ? "PAGADO" : "PAGO PENDIENTE", W - M - anchoPago / 2, y + 8.6, { align: "center" });
+    doc.text(d.estado.pago === "pagado" ? "PAGADO" : d.estado.pago === "parcial" ? "PAGÓ EL 50%" : "PAGO PENDIENTE", W - M - anchoPago / 2, y + 8.6, { align: "center" });
     doc.setFillColor(...CREMA).rect(M, y, ancho - anchoPago - 3, alto, "F");
     // Fecha de entrega · método de pago · estado de pago.
     const xMetodo = M + 45;
@@ -420,7 +420,7 @@ export async function pdfOrden({ orden: o, items, marca, contacto, cotizacion, t
       ]],
       ["DETALLES DE LA ORDEN DE PEDIDO", [
         ["Fecha", fechaCorta(o.created_at)], ["Asesor comercial", cotizacion?.asesor],
-        ["Forma de pago", o.metodo_pago || cotizacion?.forma_pago], ["Estado de pago", o.estado_pago === "pagado" ? "Pagado" : "Pendiente"],
+        ["Forma de pago", o.metodo_pago || cotizacion?.forma_pago], ["Estado de pago", labelPago(o.estado_pago)],
         ...(cotizacion ? ([["Cotización", cotizacion.numero]] as Dato[]) : []),
       ]],
     ],
@@ -443,7 +443,7 @@ export async function pdfOrden({ orden: o, items, marca, contacto, cotizacion, t
     autorizado: cotizacion?.asesor || marca.nombre,
     firmas: ["Recibí conforme · cliente", `Entregado por · ${marca.nombre}`],
     estado: {
-      pagado: o.estado_pago === "pagado",
+      pago: o.estado_pago,
       entrega: o.fecha_entrega ? fechaCorta(o.fecha_entrega) : "Por coordinar",
       metodoPago: o.metodo_pago || cotizacion?.forma_pago || "Por coordinar",
     },

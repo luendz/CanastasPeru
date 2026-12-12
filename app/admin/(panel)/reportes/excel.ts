@@ -1,5 +1,5 @@
 import type { Workbook, Worksheet } from "exceljs";
-import { labelCanal, labelEstado, labelDocumento, labelTipoCosto, TIPOS_COSTO } from "@/lib/admin/types";
+import { labelCanal, labelEstado, labelDocumento, labelPago, labelTipoCosto, TIPOS_COSTO } from "@/lib/admin/types";
 import type { DatosReporte } from "./actions";
 
 export type TipoReporte = "canastas" | "ordenes" | "compras" | "resumen" | "clientes" | "completo";
@@ -91,7 +91,7 @@ function hojaOrdenes(wb: Workbook, d: DatosReporte, periodo: string) {
       o.distrito ?? "",
       o.fecha_entrega ?? "",
       labelEstado(o.estado),
-      o.estado_pago === "pagado" ? "Pagado" : "Pendiente",
+      labelPago(o.estado_pago),
       o.comprobante_tipo === "factura" ? "Factura" : "Boleta",
       Number(o.subtotal),
       Number(o.delivery),

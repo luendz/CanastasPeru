@@ -36,15 +36,16 @@ type Paso = { label: string; hint: string; state: "done" | "current" | "todo" };
 /** Pasos que ve el cliente, a partir del estado interno de la orden. */
 function pasos(p: PedidoSeguimiento): Paso[] {
   const pagado = p.estado_pago === "pagado";
+  const adelanto = p.estado_pago === "parcial";
   const preparando = p.estado === "preparacion";
   const entregado = p.estado === "entregada";
   const entrega = [fechaLarga(p.fecha_entrega), p.horario].filter(Boolean).join(" · ");
   return [
     { label: "Pedido registrado", hint: fechaHora(p.creado), state: "done" },
     {
-      label: pagado ? "Pago confirmado" : "Confirmación del pago",
-      hint: pagado ? "Recibimos tu pago" : p.metodo_pago ? `Método elegido: ${p.metodo_pago}` : "Te indicaremos cómo pagar",
-      state: pagado || preparando || entregado ? "done" : "current",
+      label: pagado ? "Pago confirmado" : adelanto ? "Adelanto recibido" : "Confirmación del pago",
+      hint: pagado ? "Recibimos tu pago" : adelanto ? "Recibimos el 50% de tu pago" : p.metodo_pago ? `Método elegido: ${p.metodo_pago}` : "Te indicaremos cómo pagar",
+      state: pagado || adelanto || preparando || entregado ? "done" : "current",
     },
     {
       label: "Preparamos tus canastas",
@@ -63,7 +64,7 @@ function etiquetaEstado(p: PedidoSeguimiento) {
   if (p.estado === "anulada") return "Anulado";
   if (p.estado === "entregada") return "Entregado";
   if (p.estado === "preparacion") return "En preparación";
-  return p.estado_pago === "pagado" ? "Pago confirmado" : "Pago pendiente";
+  return p.estado_pago === "pagado" ? "Pago confirmado" : p.estado_pago === "parcial" ? "Adelanto recibido" : "Pago pendiente";
 }
 
 export default function SeguimientoPedido({ numeroInicial, correoContacto, telefono }: { numeroInicial?: string; correoContacto: string; telefono: string }) {

@@ -507,6 +507,7 @@ button.admMediaThumb:hover { outline: 2px solid var(--a-gold); }
 /* Estado de pago en Próximas entregas */
 .admBadge[data-pago="pagado"] { background: #e3f3ea; color: #1d6b45; }
 .admBadge[data-pago="pendiente"] { background: #fbe7e4; color: #a12c2c; }
+.admBadge[data-pago="parcial"] { background: #fcefd2; color: #8a5600; }
 
 /* Propuesta: composición editable, buscador y costeo */
 .admLineaCampos:has(> label:nth-child(3):last-child) { grid-template-columns: 1.6fr 1.1fr .7fr; }

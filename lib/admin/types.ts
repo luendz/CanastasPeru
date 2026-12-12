@@ -1,7 +1,14 @@
 // Tipos de las filas de la base usadas por el panel (ver supabase/migrations).
 
 export type EstadoOrden = "nueva" | "pendiente" | "preparacion" | "entregada" | "anulada";
-export type EstadoPago = "pendiente" | "pagado";
+export type EstadoPago = "pendiente" | "parcial" | "pagado";
+/** Estados de pago de una orden; "parcial" es el adelanto del 50 %. */
+export const ESTADOS_PAGO: { id: EstadoPago; label: string }[] = [
+  { id: "pendiente", label: "Pendiente" },
+  { id: "parcial", label: "Pagó el 50%" },
+  { id: "pagado", label: "Pagado" },
+];
+export const labelPago = (id: string) => ESTADOS_PAGO.find((e) => e.id === id)?.label ?? id;
 export type Canal = "web" | "whatsapp" | "correo";
 
 /** Por dónde llegó el pedido o la cotización. */
