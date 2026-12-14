@@ -6,7 +6,7 @@ import AdminNav from "./AdminNav";
 
 export default async function PanelLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { email, permisos } = await requireAdmin();
-  const secciones = [...SECCIONES.filter((s) => puede(permisos, s.id)).map((s) => s.id), ...(permisos.administrador ? ["usuarios"] : [])];
+  const secciones = [...SECCIONES.filter((s) => puede(permisos, s.id)).map((s) => s.id), ...(permisos.administrador ? ["usuarios", "respaldo"] : [])];
 
   return (
     <div className="admShell">

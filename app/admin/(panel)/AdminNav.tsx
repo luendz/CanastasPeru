@@ -17,9 +17,10 @@ const items = [
   { seccion: "produccion", href: "/admin/produccion", label: "Producción e inventario", icon: "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" },
   { seccion: "reportes", href: "/admin/reportes", label: "Reportes Excel", icon: "M5 3h10l4 4v14H5zM9 17l2-3-2-3M15 17h-3" },
   { seccion: "usuarios", href: "/admin/usuarios", label: "Usuarios", icon: "M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8" },
+  { seccion: "respaldo", href: "/admin/respaldo", label: "Respaldo", icon: "M12 3v12M7 10l5 5 5-5M4 19h16" },
 ];
 
-/** Menú del panel: solo las secciones que permite el rol (Usuarios, solo el Administrador). */
+/** Menú del panel: solo las secciones que permite el rol (Usuarios y Respaldo, solo el Administrador). */
 export default function AdminNav({ secciones }: { secciones: string[] }) {
   const path = usePathname();
   return (
