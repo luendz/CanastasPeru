@@ -83,6 +83,7 @@ Dónde vive cada parte de la web, cómo se publica y qué reglas seguir para no 
   - Mercado Pago avisa en dos formatos: Webhooks (`?type=payment&data.id=…`, con firma que se valida) e IPN (`?topic=payment&id=…`, sin firma validable). Ambos se aceptan porque el pago siempre se consulta en la API antes de registrarlo.
   - Los usuarios de prueba con token `APP_USR-` generan pagos "live": su firma usa la clave del **Modo productivo**.
   - Para reprocesar un pago a mano: `curl -X POST "https://mkacanastas.com/api/mercadopago/webhook?topic=payment&id=<id del pago>"`.
+- **Antifraude:** la preferencia lleva productos, nombre, correo, celular, DNI/RUC y dirección de entrega (`lib/preferencia-mp.ts`), más el identificador de dispositivo de `security.js`. Con pocos datos, Mercado Pago rechazaba los pagos con `cc_rejected_high_risk`. Prueba: `node scripts/probar-preferencia-mp.mjs`.
 - **Sin `MP_ACCESS_TOKEN`:** todos los métodos se comportan como pagos manuales.
 - **En local:** Mercado Pago no puede llamar a `localhost`, así que el webhook solo se prueba con el sitio publicado o con un túnel.
 

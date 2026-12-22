@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "@/components/Link";
+import Script from "next/script";
 import { useActionState, useState } from "react";
 import { crearPedido, type CheckoutState } from "@/app/(sitio)/checkout/actions";
 import ProductComposition from "@/components/ProductComposition";
@@ -73,9 +74,16 @@ export default function CheckoutForm({ products, basketTypes, deliveryZones, opc
   const payNote = metodo?.note;
   const [state, action, pending] = useActionState<CheckoutState, FormData>(crearPedido, {});
 
+  // Identificador de dispositivo que crea security.js: ayuda al antifraude de Mercado Pago a aprobar el pago.
+  const enviar = (fd: FormData) => {
+    fd.set("dispositivo", (window as { MP_DEVICE_SESSION_ID?: string }).MP_DEVICE_SESSION_ID ?? "");
+    action(fd);
+  };
+
   return (
     <div className="checkoutLayout">
-      <form id="checkout" className="checkoutForm" action={action} {...borrador}>
+      {pagoEnLinea && <Script src="https://www.mercadopago.com/v2/security.js" {...{ view: "checkout" }} />}
+      <form id="checkout" className="checkoutForm" action={enviar} {...borrador}>
         <input type="hidden" name="items" value={JSON.stringify(lines.map((l) => ({ slug: l.slug, envase_id: l.tipo.id, cantidad: l.cantidad })))} />
         <input type="hidden" name="tarjetas" value={tarjetas} />
         <input type="hidden" name="dedicatoria" value={tarjetas ? c.tarjetas.dedicatoria : ""} />

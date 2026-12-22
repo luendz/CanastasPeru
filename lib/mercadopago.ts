@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { compradorPreferencia, envioPreferencia, itemsPreferencia, type DatosComprador, type LineaPreferencia } from "@/lib/preferencia-mp";
 
 /*
  * Mercado Pago (Checkout Pro) con su API REST, sin SDK: funciona igual en
@@ -44,26 +45,30 @@ async function api<T>(ruta: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+/** Identificador de dispositivo de Mercado Pago (security.js). Llega del navegador: solo se acepta con forma de identificador. */
+export const dispositivoValido = (id: unknown): string => (typeof id === "string" && /^[\w:.=+/-]{1,300}$/.test(id) ? id : "");
+
 /** referencia: IP-… (intento con tarjeta, aún sin orden) u OP-… (orden ya creada). */
-type Preferencia = { referencia: string; total: number; email?: string; nombre?: string };
+type Preferencia = { referencia: string; total: number; lineas: LineaPreferencia[]; datos: DatosComprador; dispositivo: string };
 
 /**
  * Crea la preferencia de pago y devuelve la URL de Mercado Pago a la que se
- * lleva al cliente. Se cobra el total que calculó la base, como una sola
- * línea, para que coincida siempre con el pedido.
+ * lleva al cliente. Los productos se detallan, pero siempre suman el total que
+ * calculó la base, para que coincida con el pedido.
  */
-export async function crearPreferencia({ referencia, total, email, nombre }: Preferencia): Promise<string> {
+export async function crearPreferencia({ referencia, total, lineas, datos, dispositivo }: Preferencia): Promise<string> {
   const sitio = await urlSitio();
   const intento = referencia.startsWith("IP-");
   const vuelta = `${sitio}/confirmacion?${intento ? "ref" : "pedido"}=${encodeURIComponent(referencia)}`;
   const publica = !/^http:\/\/(localhost|127\.0\.0\.1)/.test(sitio);
   const pref = await api<{ init_point: string }>("/checkout/preferences", {
     method: "POST",
-    headers: { "X-Idempotency-Key": `${referencia}-${Date.now()}` },
+    headers: { "X-Idempotency-Key": `${referencia}-${Date.now()}`, ...(dispositivo && { "X-meli-session-id": dispositivo }) },
     body: JSON.stringify({
-      items: [{ id: referencia, title: intento ? "Pedido MKA Canastas" : `Pedido ${referencia} · MKA Canastas`, quantity: 1, unit_price: Math.round(total * 100) / 100, currency_id: "PEN" }],
+      items: itemsPreferencia(referencia, total, lineas),
       // Los datos del comprador ayudan al antifraude de Mercado Pago y le ahorran escribirlos.
-      payer: { name: nombre || undefined, email: (!modoPrueba() && email) || undefined },
+      payer: compradorPreferencia(datos, !modoPrueba()),
+      shipments: envioPreferencia(datos),
       external_reference: referencia,
       back_urls: { success: vuelta, pending: vuelta, failure: vuelta },
       // Mercado Pago solo acepta auto_return y notificaciones con URLs públicas.
