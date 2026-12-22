@@ -3,8 +3,9 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
-import { crearPreferencia, mercadoPagoConfigurado } from "@/lib/mercadopago";
+import { crearPreferencia, dispositivoValido, mercadoPagoConfigurado } from "@/lib/mercadopago";
 import { notificarComprobante } from "@/lib/notificaciones";
+import type { DatosComprador, LineaPreferencia } from "@/lib/preferencia-mp";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -14,7 +15,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
  * pagado: compara contra su propio total.
  */
 export async function reintentarPago() {
-  let r: { numero?: string; referencia?: string; total?: number; correo?: string; nombre?: string } | null = null;
+  let r: { numero?: string; referencia?: string; total?: number; correo?: string; nombre?: string; lineas?: LineaPreferencia[]; dispositivo?: string } | null = null;
   try {
     r = JSON.parse((await cookies()).get("mka-pedido")?.value ?? "null");
   } catch {
@@ -24,9 +25,13 @@ export async function reintentarPago() {
   if (!referencia || !r?.total || !mercadoPagoConfigurado()) redirect("/confirmacion");
 
   const confirmacion = `/confirmacion?${referencia.startsWith("IP-") ? "ref" : "pedido"}=${encodeURIComponent(referencia)}`;
+  // Celular, documento y dirección no van en la cookie: se leen del intento guardado.
+  const { data: intento } = (await createAdminClient()?.from("intentos_pago").select("datos").eq("referencia", referencia).maybeSingle()) ?? { data: null };
+  const datos: DatosComprador = intento?.datos ?? { cliente: { nombre: r.nombre, email: r.correo } };
+
   let urlPago: string;
   try {
-    urlPago = await crearPreferencia({ referencia, total: r.total, email: r.correo, nombre: r.nombre });
+    urlPago = await crearPreferencia({ referencia, total: r.total, lineas: r.lineas ?? [], datos, dispositivo: dispositivoValido(r.dispositivo) });
   } catch (e) {
     console.error(`No se pudo crear la preferencia de Mercado Pago: ${e instanceof Error ? e.message : String(e)}`);
     redirect(`${confirmacion}&status=error`);

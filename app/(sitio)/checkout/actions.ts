@@ -7,7 +7,7 @@ import { esProvincia } from "@/lib/admin/delivery";
 import { getCatalogo } from "@/lib/catalogo";
 import { getContenido } from "@/lib/contenido";
 import { esFechaReparto } from "@/lib/entrega";
-import { PASARELA_MP, crearPreferencia, mercadoPagoConfigurado } from "@/lib/mercadopago";
+import { PASARELA_MP, crearPreferencia, dispositivoValido, mercadoPagoConfigurado } from "@/lib/mercadopago";
 import { envaseElegido, faltaMinimo } from "@/lib/mock-data";
 import { notificarPedidoRegistrado } from "@/lib/notificaciones";
 import { supabaseConfigurado } from "@/lib/supabase/config";
@@ -52,7 +52,7 @@ export async function crearPedido(_prev: CheckoutState, fd: FormData): Promise<C
 
   const factura = campo(fd, "comprobante") === "factura";
   const datos = {
-    cliente: { nombre, email: campo(fd, "email"), telefono: campo(fd, "telefono") },
+    cliente: { nombre, nombres: campo(fd, "nombres"), apellidos: campo(fd, "apellidos"), email: campo(fd, "email"), telefono: campo(fd, "telefono") },
     comprobante: {
       tipo: factura ? "factura" : "boleta",
       documento: campo(fd, factura ? "ruc" : "dni"),
@@ -122,6 +122,7 @@ export async function crearPedido(_prev: CheckoutState, fd: FormData): Promise<C
     );
   }
 
+  const dispositivo = enLinea ? dispositivoValido(fd.get("dispositivo")) : "";
   (await cookies()).set(
     "mka-pedido",
     JSON.stringify({
@@ -133,6 +134,7 @@ export async function crearPedido(_prev: CheckoutState, fd: FormData): Promise<C
       fecha: campo(fd, "fecha_entrega"),
       pago: campo(fd, "metodo_pago"),
       enLinea,
+      dispositivo,
       comprobante: factura ? "Factura" : "Boleta",
       correo: campo(fd, "email"),
       nombre,
@@ -145,7 +147,7 @@ export async function crearPedido(_prev: CheckoutState, fd: FormData): Promise<C
   // Si Mercado Pago falla, la confirmación ofrece reintentar el pago (el intento queda guardado).
   let urlPago: string;
   try {
-    urlPago = await crearPreferencia({ referencia, total: Number(total), email: campo(fd, "email"), nombre });
+    urlPago = await crearPreferencia({ referencia, total: Number(total), lineas, datos, dispositivo });
   } catch (e) {
     console.error(`No se pudo crear la preferencia de Mercado Pago: ${e instanceof Error ? e.message : String(e)}`);
     redirect(`/confirmacion?ref=${encodeURIComponent(referencia)}&status=error`);
